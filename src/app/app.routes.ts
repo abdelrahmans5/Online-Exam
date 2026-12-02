@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AUTH_ROUTES } from './features/auth/auth.routes';
+import { adminGuard, authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
     {
@@ -17,6 +18,7 @@ export const routes: Routes = [
         path: '',
         loadComponent: () =>
             import('./core/layouts/blank-layout/blank-layout.component').then((m) => m.BlankLayoutComponent),
+        canActivateChild: [authGuard],
         children: [
             {
                 path: 'diplomas',
@@ -39,6 +41,30 @@ export const routes: Routes = [
                 title: 'Exam Answers',
                 loadComponent: () =>
                     import('./features/exam-results/exam-results.component').then((m) => m.ExamResultsComponent),
+            },
+            {
+                path: 'admin/audit-log',
+                canActivate: [adminGuard],
+                title: 'Audit Log',
+                loadComponent: () => import('./features/admin/audit-log/audit-log.component').then((m) => m.AuditLogComponent),
+            },
+            {
+                path: 'admin/diplomas',
+                title: 'Manage Diplomas',
+                canActivate: [adminGuard],
+                loadComponent: () => import('./features/admin/diplomas/diplomas.component').then((m) => m.DiplomasComponent),
+            },
+            {
+                path: 'admin/exams',
+                title: 'Manage Exams',
+                canActivate: [adminGuard],
+                loadComponent: () => import('./features/admin/exams-management/exams-management.component').then((m) => m.ExamsManagementComponent),
+            },
+            {
+                path: 'admin/questions',
+                title: 'Manage Questions',
+                canActivate: [adminGuard],
+                loadComponent: () => import('./features/admin/questions-management/questions-management.component').then((m) => m.QuestionsManagementComponent),
             },
             {
                 path: 'account',
